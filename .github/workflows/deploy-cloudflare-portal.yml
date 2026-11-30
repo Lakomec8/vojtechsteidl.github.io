@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "cloudflare-portal/**"
+      - "interactive-notes/**"
       - "assets/student-portal.js"
       - "assets/student-portal.css"
       - "assets/student-dashboard-featured.js"
