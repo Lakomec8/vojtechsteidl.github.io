@@ -11,6 +11,12 @@ const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 // Master katalog: stránky zůstávají jednou v repozitáři, student dostává pouze odkaz.
 const INTERACTIVE = [
   {
+    "id": "kinematics-maturita",
+    "title": "Kinematika — interaktivní zápis (maturita)",
+    "meta": "Fyzika / SŠ / maturita · 9 živých laboratoří, grafy x(t), v(t), a(t), setkávání, volný pád, vrhy, kružnice, 27 procvičovacích úloh a 15 úloh v závěrečném testu",
+    "url": "/interactive-notes/kinematics/"
+  },
+  {
     "id": "systems-linear-equations",
     "title": "Soustavy lineárních rovnic — interaktivní zápis",
     "meta": "ZŠ / SŠ · živý graf přímek, dosazovací a sčítací metoda, 3 neznámé, slovní úloha a 10 úloh s kontrolou",
