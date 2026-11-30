@@ -11,6 +11,12 @@ const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 // Master katalog: stránky zůstávají jednou v repozitáři, student dostává pouze odkaz.
 const INTERACTIVE = [
   {
+    "id": "pythagoras-trigonometry-year9",
+    "title": "Pythagoras & Trigonometry — interactive notes (Year 9)",
+    "meta": "Mathematics / English / Year 9–GCSE · 6 interactive diagrams, SOH CAH TOA, sides and angles, bearings, 3D geometry, 24 practice questions + 12 mixed test questions",
+    "url": "/interactive-notes/pythagoras-trigonometry/"
+  },
+  {
     "id": "kinematics-maturita",
     "title": "Kinematika — interaktivní zápis (maturita)",
     "meta": "Fyzika / SŠ / maturita · 9 živých laboratoří, grafy x(t), v(t), a(t), setkávání, volný pád, vrhy, kružnice, 27 procvičovacích úloh a 15 úloh v závěrečném testu",
