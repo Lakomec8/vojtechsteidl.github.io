@@ -24,7 +24,7 @@
     const isNatalie = studentId === "natalie";
     const isThreeHundred = isGroupStudent || isEliska;
     const isFiveFifty = ["sofie", "marketa"].includes(studentId);
-    const isSixHundred = profile.paymentAmountOverride === 600;
+    const isSixHundred = studentId === "jakuby";
     const amount = isSixHundred ? 600 : isThreeHundred ? 300 : isNatalie ? 400 : isFiveFifty ? 550 : 450;
     const qr = isSixHundred ? QR_600 : isThreeHundred
       ? "/assets/payment-300.svg?v=20260902-1"

@@ -280,32 +280,8 @@ async function profileForStudent(
     source: "google_calendar",
   }));
 
-  // Resolve an exceptional payment amount from the authenticated identity.
-  // Do not put a student's plaintext name or email in the public repository.
-  const paymentIdentityHashes = new Set([
-    "f238f0b49eff04ec192ca8f4bafe11244d30ba64d3d12c6e75e78cf112f529e9",
-    "3170f4c12b736416051ea41c2e22abac8a16d052cc6f1b294b2829ab49100a31",
-    "85514f9d844c903e57f53d8d8e69f751c63708d5a220c0dd7839e069b007b2ac",
-    "1ff2df4aebe148953143cc2ff6aac507e2c4c5538b6c0f5dbae58b5741898c82",
-  ]);
-  async function matchesPaymentIdentity(value: unknown): Promise<boolean> {
-    const normalized = String(value ?? "").normalize("NFKC").toLowerCase().replace(/[^a-z]/g, "");
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normalized));
-    const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-    return paymentIdentityHashes.has(hex);
-  }
-  const paymentNames = await env.DB.prepare(
-    `SELECT t.display_name FROM student_tutoring_links l
-      JOIN tutoring_students t ON t.id = l.tutoring_student_id
-      WHERE l.student_id = ?1`
-  ).bind(student.id).all<{ display_name: string }>();
-  const paymentIdentities = [student.id, student.display_name, profile.studentName,
-    ...(paymentNames.results ?? []).map((row) => row.display_name)];
-  const paymentAmountOverride = (await Promise.all(paymentIdentities.map(matchesPaymentIdentity))).some(Boolean) ? 600 : null;
-
   return json({
     ...profile,
-    paymentAmountOverride,
     externalLessons,
     calendarUpcomingLessons: upcomingLessons,
     completedLessonsCount: historicalLessonCountOffset + externalLessons.length,
