@@ -1,0 +1,71 @@
+name: Publish applied-mathematics-notes PDF to materials library
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/overleaf/aplikovana-matematika-funkce-statistika-integraly/main.tex.gz.b64"
+      - ".github/workflows/publish-applied-mathematics-notes-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-applied-mathematics-notes-library-pdf
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify workbook source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd docs/overleaf/aplikovana-matematika-funkce-statistika-integraly
+          base64 --decode main.tex.gz.b64 | gzip -d > main.tex
+          echo "9a0db73a017068dc1cfcaa0cd0473c07b2ca062c0dcb5fdfd843c1cadf61189d  main.tex" | sha256sum -c -
+      - name: Compile existing Overleaf notes
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: docs/overleaf/aplikovana-matematika-funkce-statistika-integraly
+          root_file: main.tex
+          compiler: latexmk
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Verify PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s docs/overleaf/aplikovana-matematika-funkce-statistika-integraly/main.pdf
+          file docs/overleaf/aplikovana-matematika-funkce-statistika-integraly/main.pdf | grep -q 'PDF document'
+      - name: Install Wrangler
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install portal dependencies
+        working-directory: cloudflare-portal
+        run: npm install --no-audit --no-fund
+      - name: Upload master PDF to library R2, without assigning students
+        working-directory: cloudflare-portal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx wrangler r2 object put "vojtechsteidl-student-materials/library/matematika/Aplikovana_matematika_funkce_statistika_integraly.pdf" \
+            --remote --content-type "application/pdf" \
+            --file "../docs/overleaf/aplikovana-matematika-funkce-statistika-integraly/main.pdf"
+          npx wrangler r2 object get "vojtechsteidl-student-materials/library/matematika/Aplikovana_matematika_funkce_statistika_integraly.pdf" \
+            --remote --file "/tmp/aplikovana-matematika-funkce-statistika-integraly-library-verified.pdf"
+          cmp "../docs/overleaf/aplikovana-matematika-funkce-statistika-integraly/main.pdf" "/tmp/aplikovana-matematika-funkce-statistika-integraly-library-verified.pdf"
+      - name: Archive generated PDF for deployment diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: aplikovana-matematika-funkce-statistika-integraly-noty
+          path: docs/overleaf/aplikovana-matematika-funkce-statistika-integraly/main.pdf
+          retention-days: 7
