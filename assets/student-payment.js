@@ -7,6 +7,8 @@
 
   const QR_550 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsAQAAAABRBrPYAAACoklEQVR42u1aQY6cMBCsHo/kuTG3HM1PzM8wT8lP4An5AfyAuRnJUDm02ayUy2q8USRk3xhKcygVVd3tFuIL53XDl06F/QUbREREHsAmN4h0GKTFdsd2p76StvL2PsyT5AqwSQAwtcDyzK9JkmPlrQS2iLTAbiIA9Jz70S3Npn8wiITLEcIHKJRukQ6A2VVXVSHfBjMHhIMnJxf323avvJXCwKA2aJPwk1wtD5gj26BbK29vwyYRkSeAzR5g8HM/ujW7ooiIdJW399V7ngQY1SpJRnPoI0myqrfAHGZ1A0YADHBBfdjygMZ6pbeAXrgANBEA5FTvCsNocv3pL0EvSM7wXAHYJCTJADRMgDkAqCtWhbxN74hezS5CqJ+tI5OyHeBqiJfR68hZbfCTekkmIYNnQKW3KMQDHMnDkjpV8nMTteBnwFVs8D+rN0nuxBngGDXEL5Qy/y3E1XsTbMolkyejOWwSAn6uNVJhtAFuhTlsOudyjlFrJPTjVUpQZA/8+DAD0HOGVVfMuqpCKqqRRrfaJFTfOzM9nxk1xIu/U5IHDAnABbgVkJgr/EpvIaznJI/dRFD01+VpeWg/NbT9WHkr68R9ruePP1YMIKdM9d4imJ/7Qa8y89B+6JYnDKPemFTeytTrGTwZTe5PR8fRrchT0Gv1p0sAXg/AJuodItBESNxFH/1cFVLSiZ/jdE2cuR/R5GKbAaghXgI7NzoynyI+Wx9ypves6i1JGd3o2KXZRNBz4uhWm/iAaEU61YWZd2F3AEsL9wsfIe6kc68fUeJDAPif4ue67vVtsKntObmX3D6mTLXC/xaY5QEMHQC3NNybBAiH9krVIMnVkmS+XOMMm2DPuUe9DCpqFVVF6ewNHUfHCNGBZF05KIFJXSr+l7Df0bgmGzYONw4AAAAASUVORK5CYII=";
 
+  const QR_600 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADMElEQVR4nO2cTYrcMBBGX0WGLG2YA/RR5BvkSEOOlBtYR8kBBuzlgM2XhSS7pxMIwwR1Z1xaNG3ZD0q0qJ+v5Dbx7pG+vJ8BhxxyyCGHHHLoc0JWRoeNeX6z+sRmsNQHxruY51B7KEqSZoClK7fSAGb2VUCQJOkt1M48h9pDS3UA6bKSv7GYSfOWb5hZdwu1M8+hZlB3cy3YOkEQUQC9sFvowdfk0L+EiitYzEg5rdh+2xD/25oces+oPqIXsIDSGFbLlwCp7odrJevB1+TQRyCuM0aCiPOfPuoDUZKmB1+TQx+Bso84HIDg1aBfEcuWv3G4jNbmOdQcKj4ian07t6IJ0EQQ9CqOwn3ESSBNQN4WcQ6ycfkqe56D7FkrRagguB5xAihHDYs/nmQsAxS5cjOlIUAaXkpgSUNob55DzaGaRyxAupSCAwgr9DMCZHECi/NQ644HX5NDH4GKjwBMaTRyFpmGPAUQViULq9JwB/Mcag7t1WeQVPOInErS1xSidD2CPLP8/NBea5RtwSFKQFBOOYG6LXxHfHaI8ivPtebcBatyOVfnkV2G74hzQGaXNXe+bVy6vA/KjWEzUm2J23gX8xxq7yOmmjgQ5+IeSs7Q15gS5+BR4wTQVR6RRcosV/ZVx4xX6iWuWZ4A2s9HbB30Lx3p20u+VDIgDS9Y1NZZnJ+q0v3ga3LoI1DdEcuAWDos/qxTUVsHBFmy0gJTa/Mcag696Yb3kqZ+FyX2RsZxCtOjxlmgnE/+NMsnb9OwWZ6beknTYmZjv95A7cxz6A5QEOmi3PHMmmWRrTcjXaRagt7JPIdaQTVq9LW+nPqV/JHDxHw86tXnGaCqWdaRy81DqYy7xh3lmuUZoKP3CRBWkgUBm4nlSSQLKyxPK35i5lTQUU3kxGEIsrF/NXvWaz1suZifjzgBVDXLGY5z10W4zEcsa4Wxxw+PGueC0mWFNIS9zRFyc0PfrStS9n+3JofeMX57yy+NXa4wjB7I8jYGUZsRp7bmOdQcun2nC/q5JJpxKi9yqGjcQ3vzHGoO/fGdrusTdLyJH159fnrI9Pdnbof/M5lDDjnkkEMOOQTwC/80QVWPUmgIAAAAAElFTkSuQmCC";
+
   try {
     const response = await fetch("./api/profile", {
       cache: "no-store",
@@ -22,8 +24,9 @@
     const isNatalie = studentId === "natalie";
     const isThreeHundred = isGroupStudent || isEliska;
     const isFiveFifty = ["sofie", "marketa"].includes(studentId);
-    const amount = isThreeHundred ? 300 : isNatalie ? 400 : isFiveFifty ? 550 : 450;
-    const qr = isThreeHundred
+    const isSixHundred = profile.paymentAmountOverride === 600;
+    const amount = isSixHundred ? 600 : isThreeHundred ? 300 : isNatalie ? 400 : isFiveFifty ? 550 : 450;
+    const qr = isSixHundred ? QR_600 : isThreeHundred
       ? "/assets/payment-300.svg?v=20260902-1"
       : isNatalie ? QR_400 : isFiveFifty ? QR_550 : QR_450;
     const lessonLabel = isGroupStudent ? "1 skupinová lekce · 60 min" : "1 lekce";
@@ -38,7 +41,7 @@
           <strong>${amount} Kč</strong>
           <p>${paymentText} Platbu lze poslat také ručně na účet:</p>
           <code>2401739315/2010</code>
-          <small>${isFiveFifty ? "Zpráva pro příjemce: doucovani Steidl" : "Bez zprávy pro příjemce."}</small>
+          <small>${isFiveFifty && !isSixHundred ? "Zpráva pro příjemce: doucovani Steidl" : "Bez zprávy pro příjemce."}</small>
         </div>
         <button class="payment-qr-button" type="button" aria-label="Zvětšit QR platbu">
           <img src="${qr}" alt="QR platba za jednu lekci – ${amount} Kč">
