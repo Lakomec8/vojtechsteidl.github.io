@@ -1,0 +1,71 @@
+name: Publish pythagoras-trigonometry PDF to materials library
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/overleaf/pythagoras-trigonometry/main.tex.gz.b64"
+      - ".github/workflows/publish-pythagoras-trigonometry-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pythagoras-trigonometry-library-pdf
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore and verify workbook source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd docs/overleaf/pythagoras-trigonometry
+          base64 --decode main.tex.gz.b64 | gzip -d > main.tex
+          echo "95c0c4053e64995d4b8e66fee4d837466a0ee857605fe277dd413ef079422b65  main.tex" | sha256sum -c -
+      - name: Compile existing Overleaf notes
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: docs/overleaf/pythagoras-trigonometry
+          root_file: main.tex
+          compiler: latexmk
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Verify PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s docs/overleaf/pythagoras-trigonometry/main.pdf
+          file docs/overleaf/pythagoras-trigonometry/main.pdf | grep -q 'PDF document'
+      - name: Install Wrangler
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install portal dependencies
+        working-directory: cloudflare-portal
+        run: npm install --no-audit --no-fund
+      - name: Upload master PDF to library R2, without assigning students
+        working-directory: cloudflare-portal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx wrangler r2 object put "vojtechsteidl-student-materials/library/matematika/Pythagoras_Trigonometry_Year9.pdf" \
+            --remote --content-type "application/pdf" \
+            --file "../docs/overleaf/pythagoras-trigonometry/main.pdf"
+          npx wrangler r2 object get "vojtechsteidl-student-materials/library/matematika/Pythagoras_Trigonometry_Year9.pdf" \
+            --remote --file "/tmp/pythagoras-trigonometry-library-verified.pdf"
+          cmp "../docs/overleaf/pythagoras-trigonometry/main.pdf" "/tmp/pythagoras-trigonometry-library-verified.pdf"
+      - name: Archive generated PDF for deployment diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: pythagoras-trigonometry-noty
+          path: docs/overleaf/pythagoras-trigonometry/main.pdf
+          retention-days: 7
