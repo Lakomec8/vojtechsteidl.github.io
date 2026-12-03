@@ -17,6 +17,12 @@ const INTERACTIVE = [
     "url": "/interactive-notes/pythagoras-trigonometry/"
   },
   {
+    "id": "forces-sum-components",
+    "title": "Sčítání a rozdíl sil — interaktivní zápis",
+    "meta": "Fyzika / SŠ · součet a rozdíl dvou sil ze známých složek, velikosti vektorů a interaktivní diagram",
+    "url": "/interactive-notes/forces-sum/"
+  },
+  {
     "id": "kinematics-maturita",
     "title": "Kinematika — interaktivní zápis (maturita)",
     "meta": "Fyzika / SŠ / maturita · 9 živých laboratoří, grafy x(t), v(t), a(t), setkávání, volný pád, vrhy, kružnice, 27 procvičovacích úloh a 15 úloh v závěrečném testu",
